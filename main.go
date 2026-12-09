@@ -30,6 +30,13 @@ func main() {
 	MaxAge:           300,
 }))
 
+	v1Router:=chi.NewRouter()
+
+	v1Router.Get("/healthz",handlerReadiness) //This Creates a endpoint, controller in this case like the url after router /../healthz
+	v1Router.Get("/err",handlerErr)
+
+	router.Mount("/v1",v1Router) // this creates a router like /v1/...
+
 	srv:= &http.Server{
 		Handler: router,
 		Addr:":"+portstring,
