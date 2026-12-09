@@ -1,23 +1,47 @@
 package main
 
 import (
+	"database/sql"
 	"fmt"
 	"log"
 	"net/http"
 	"os"
 
+	"github.com/Ayaan00139/Rss-Aggregator/internal/database"
 	"github.com/go-chi/chi"
 	"github.com/go-chi/cors"
 	"github.com/joho/godotenv"
+	"github.com/lib/pq"
 )
+
+type apiConfig struct{
+	DB *database.Queries
+}
+
 
 func main() {
 	godotenv.Load(".env")
 	portstring := os.Getenv("PORT")
-
 	if portstring == "" {
 		log.Fatal("PORT is not found")
 	}
+
+	DB_URL := os.Getenv("DB_URL")
+	if DB_URL == "" {
+		log.Fatal("DB_URL is not found")
+	}
+
+	con,err:=sql.Open("postgres", DB_URL)
+	if err!=nil{
+		log.Fatal("Cant Connect To DB", err)
+	}
+
+	queries,err:=database.New(con)
+
+	apiCfg:=apiConfig{
+		DB:
+	}
+
 
 	router:=chi.NewRouter() //makes a router
 
@@ -43,7 +67,7 @@ func main() {
 	}//makes the server
 
 	log.Printf("Server started on port: %v",portstring)
-	err:=srv.ListenAndServe()//starts the server
+	err=srv.ListenAndServe()//starts the server
 	if err!=nil{
 		log.Fatal(err)
 	}
