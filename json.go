@@ -6,11 +6,11 @@ import (
 	"net/http"
 )
 
-func respondWithJSON(w http.ResponseWriter, status int, payload interface{}){
+func respondWithJSON(w http.ResponseWriter, code int, payload interface{}){
 	data,err:=json.Marshal(payload)
 	if err!=nil{
 		w.WriteHeader(500)
-		log.Println("failed to marshal json: %v", payload)
+		log.Printf("failed to marshal json: %v\n", payload)
 		return
 	}
 	w.Header().Add("Content-Type","application/json")
